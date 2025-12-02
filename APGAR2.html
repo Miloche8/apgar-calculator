@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Score d'APGAR – 1, 5 et 10 minutes</title>
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #eef2f7;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: #1e88e5;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        display: flex;
+        gap: 25px;
+        padding: 25px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* FORMULAIRE */
+    .form-section {
+        flex: 2;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .block {
+        margin-bottom: 40px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    h2 {
+        color: #1e88e5;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        margin-top: 5px;
+    }
+
+    .scorebox {
+        background: #e8f4ff;
+        padding: 12px;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .interpret {
+        text-align: center;
+        margin-top: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    /* RÉCAPITULATIF */
+    .summary {
+        flex: 1;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .summary h3 {
+        text-align: center;
+        color: #1e88e5;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1.1rem;
+    }
+
+    table th, table td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+    }
+
+    table th {
+        background: #f0f7ff;
+        color: #1e88e5;
+        font-weight: bold;
+    }
+
+    .arrow {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .up {
+        color: green;
+    }
+    .down {
+        color: red;
+    }
+    .stable {
+        color: gray;
+    }
+
+    @media (max-width: 900px) {
+        .container {
+            flex-direction: column;
+        }
+        .summary {
+            position: relative;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>SCORE D'APGAR</header>
+
+<div class="container">
+
+    <!-- FORMULAIRE -->
+    <div class="form-section">
+
+        <!-- APGAR 1 MIN -->
+        <div class="block">
+            <h2>APGAR à 1 minute</h2>
+
+            <label>Rythme cardiaque (Pouls) :</label>
+            <select id="fc1" onchange="updateScore(1)">
+                <option value="0">Absence de pouls</option>
+                <option value="1">Moins de 100 battements/minute</option>
+                <option value="2">Plus de 100 battements/minute</option>
+            </select>
+
+            <label>Respiration :</label>
+            <select id="resp1" onchange="updateScore(1)">
+                <option value="0">Absence de respiration</option>
+                <option value="1">Irrégulière, lente</option>
+                <option value="2">Pleurs</option>
+            </select>
+
+            <label>Tonicité musculaire :</label>
+            <select id="tonus1" onchange="updateScore(1)">
+                <option value="0">Flasque, absence de mouvement</option>
+                <option value="1">Flexion des bras et des jambes</option>
+                <option value="2">Mouvement actif</option>
+            </select>
+
+            <label>Réactivité aux stimuli :</label>
+            <select id="react1" onchange="updateScore(1)">
+                <option value="0">Absence de réponse</option>
+                <option value="1">Grimace</option>
+                <option value="2">Éternuement, toux</option>
+            </select>
+
+            <label>Apparence (Couleur de la peau) :</label>
+            <select id="couleur1" onchange="updateScore(1)">
+                <option value="0">Entièrement bleu, pâle</option>
+                <option value="1">Corps rose, extrémités bleues</option>
+                <option value="2">Entièrement rose</option>
+            </select>
+
+            <div class="scorebox">Score : <span id="total1">0</span>/10</div>
+            <div class="interpret" id="interp1"></div>
+        </div>
+
+        <!-- APGAR 5 MIN -->
+        <div class="block">
+            <h2>APGAR à 5 minutes</h2>
+
+            <label>Rythme cardiaque (Pouls) :</label>
+            <select id="fc5" onchange="updateScore(5)">
+                <option value="0">Absence de pouls</option>
+                <option value="1">Moins de 100 battements/minute</option>
+                <option value="2">Plus de 100 battements/minute</option>
+            </select>
+
+            <label>Respiration :</label>
+            <select id="resp5" onchange="updateScore(5)">
+                <option value="0">Absence de respiration</option>
+                <option value="1">Irrégulière, lente</option>
+                <option value="2">Pleurs</option>
+            </select>
+
+            <label>Tonicité musculaire :</label>
+            <select id="tonus5" onchange="updateScore(5)">
+                <option value="0">Flasque, absence de mouvement</option>
+                <option value="1">Flexion des bras et des jambes</option>
+                <option value="2">Mouvement actif</option>
+            </select>
+
+            <label>Réactivité aux stimuli :</label>
+            <select id="react5" onchange="updateScore(5)">
+                <option value="0">Absence de réponse</option>
+                <option value="1">Grimace</option>
+                <option value="2">Éternuement, toux</option>
+            </select>
+
+            <label>Apparence (Couleur) :</label>
+            <select id="couleur5" onchange="updateScore(5)">
+                <option value="0">Entièrement bleu, pâle</option>
+                <option value="1">Corps rose, extrémités bleues</option>
+                <option value="2">Entièrement rose</option>
+            </select>
+
+            <div class="scorebox">Score : <span id="total5">0</span>/10</div>
+            <div class="interpret" id="interp5"></div>
+        </div>
+
+        <!-- APGAR 10 MIN -->
+        <div class="block">
+            <h2>APGAR à 10 minutes</h2>
+
+            <label>Rythme cardiaque (Pouls) :</label>
+            <select id="fc10" onchange="updateScore(10)">
+                <option value="0">Absence de pouls</option>
+                <option value="1">Moins de 100 battements/minute</option>
+                <option value="2">Plus de 100 battements/minute</option>
+            </select>
+
+            <label>Respiration :</label>
+            <select id="resp10" onchange="updateScore(10)">
+                <option value="0">Absence de respiration</option>
+                <option value="1">Irrégulière, lente</option>
+                <option value="2">Pleurs</option>
+            </select>
+
+            <label>Tonicité musculaire :</label>
+            <select id="tonus10" onchange="updateScore(10)">
+                <option value="0">Flasque, absence de mouvement</option>
+                <option value="1">Flexion des bras et des jambes</option>
+                <option value="2">Mouvement actif</option>
+            </select>
+
+            <label>Réactivité aux stimuli :</label>
+            <select id="react10" onchange="updateScore(10)">
+                <option value="0">Absence de réponse</option>
+                <option value="1">Grimace</option>
+                <option value="2">Éternuement, toux</option>
+            </select>
+
+            <label>Apparence (Couleur) :</label>
+            <select id="couleur10" onchange="updateScore(10)">
+                <option value="0">Entièrement bleu, pâle</option>
+                <option value="1">Corps rose, extrémités bleues</option>
+                <option value="2">Entièrement rose</option>
+            </select>
+
+            <div class="scorebox">Score : <span id="total10">0</span>/10</div>
+            <div class="interpret" id="interp10"></div>
+        </div>
+
+    </div>
+
+    <!-- RÉCAPITULATIF -->
+    <div class="summary">
+        <h3>Récapitulatif des scores</h3>
+
+        <table>
+            <tr>
+                <th>Minute</th>
+                <th>Score</th>
+                <th>Évolution</th>
+            </tr>
+            <tr>
+                <td>1 min</td>
+                <td id="recap1">0</td>
+                <td rowspan="2" id="evol1" class="arrow stable">➡️</td>
+            </tr>
+            <tr>
+                <td>5 min</td>
+                <td id="recap5">0</td>
+            </tr>
+            <tr>
+                <td>10 min</td>
+                <td id="recap10">0</td>
+                <td id="evol2" class="arrow stable">➡️</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function updateScore(minute) {
+    const fc = +document.getElementById("fc" + minute).value;
+    const resp = +document.getElementById("resp" + minute).value;
+    const tonus = +document.getElementById("tonus" + minute).value;
+    const react = +document.getElementById("react" + minute).value;
+    const couleur = +document.getElementById("couleur" + minute).value;
+
+    const total = fc + resp + tonus + react + couleur;
+
+    document.getElementById("total" + minute).textContent = total;
+    document.getElementById("recap" + minute).textContent = total;
+
+    let message = "";
+    if (total >= 7) message = "🟢 Apgar normal";
+    else if (total >= 4) message = "🟡 Apgar intermédiaire";
+    else message = "🔴 Apgar bas";
+
+    document.getElementById("interp" + minute).textContent = message;
+
+    updateEvolution();
+}
+
+function updateEvolution() {
+    const s1 = +document.getElementById("recap1").textContent;
+    const s5 = +document.getElementById("recap5").textContent;
+    const s10 = +document.getElementById("recap10").textContent;
+
+    const evol1 = document.getElementById("evol1");
+    const evol2 = document.getElementById("evol2");
+
+    // Flèche entre 1 min et 5 min
+    if (s5 > s1) { evol1.textContent = "⬆️"; evol1.className = "arrow up"; }
+    else if (s5 < s1) { evol1.textContent = "⬇️"; evol1.className = "arrow down"; }
+    else { evol1.textContent = "➡️"; evol1.className = "arrow stable"; }
+
+    // Flèche entre 5 min et 10 min
+    if (s10 > s5) { evol2.textContent = "⬆️"; evol2.className = "arrow up"; }
+    else if (s10 < s5) { evol2.textContent = "⬇️"; evol2.className = "arrow down"; }
+    else { evol2.textContent = "➡️"; evol2.className = "arrow stable"; }
+}
+</script>
+
+</body>
+</html>
